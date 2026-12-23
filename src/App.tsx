@@ -25,6 +25,9 @@ export default function App() {
   const ofertasRef = useRef<HTMLElement | null>(null);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [openFaqs, setOpenFaqs] = useState<string[]>(() =>
+    FAQ_ITEMS.filter((faq) => faq.defaultOpen).map((faq) => faq.question),
+  );
 
   const todayFormatted = useMemo(() => formatTodayPtBR(), []);
 
@@ -462,7 +465,20 @@ export default function App() {
           <h2 className="sec-title">Perguntas Frequentes</h2>
           <div className="faq-list">
             {FAQ_ITEMS.map((faq) => (
-              <details key={faq.question} open={faq.defaultOpen}>
+              <details
+                key={faq.question}
+                open={openFaqs.includes(faq.question)}
+                onToggle={(e) => {
+                  const isOpen = e.currentTarget.open;
+                  setOpenFaqs((prev) =>
+                    isOpen
+                      ? prev.includes(faq.question)
+                        ? prev
+                        : [...prev, faq.question]
+                      : prev.filter((q) => q !== faq.question),
+                  );
+                }}
+              >
                 <summary>{faq.question}</summary>
                 <p>{faq.answer}</p>
               </details>

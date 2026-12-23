@@ -343,6 +343,7 @@ header.hero {
 }
 
 .carousel {
+  position: relative;
   display: flex;
   gap: 16px;
   overflow-x: auto;
